@@ -1,0 +1,20 @@
+from building import *
+import os
+
+# init src and inc vars
+cwd     = GetCurrentDir()
+inc     = [cwd]
+inc     += [os.path.join(cwd, 'Device/GC9005/Include')]
+inc     += [os.path.join(cwd, 'Include')]
+inc     += [os.path.join(cwd, 'Lib')]
+src     = Glob('Device/GC9005/Source/*.c')
+src     += Glob('Device/GC9005/Source/gcc/*.S')
+src     += Glob('Device/GC9005/Source/Stubs/*.c')
+src     += Glob('Lib/GCC/*.c')
+src     += Glob('Lib/*.c')
+CPPPATH = inc
+
+CPPDEFINES = ['__IDE_RV_CORE=n600f', 'CHIP_GC9005']# Global macro definition
+group = DefineGroup('NMSIS_SOC_GC9005', src, depend = ['SOC_GC9005'], CPPDEFINES = CPPDEFINES, CPPPATH = CPPPATH)
+
+Return('group')

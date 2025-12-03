@@ -1,0 +1,64 @@
+from building import *
+import os
+
+# init src and inc vars
+cwd     = GetCurrentDir()
+inc     = [cwd]
+inc     += [os.path.join(cwd, 'include')]
+inc     += [os.path.join(cwd, 'utils')]
+inc     += [os.path.join(cwd, 'porting')]
+inc     += [os.path.join(cwd, 'porting/sxw_rtt')]
+
+src     = Glob('porting/sxw_rtt/*.c')
+
+if GetDepend('HUGEIC_BLENC_SAMPLE_EN') == True:
+	src     += Glob('sample/*.c')
+CPPPATH = inc
+
+SrcRemove(src, ['porting/sxw_rtt/crypto_openssl.c'])
+SrcRemove(src, ['porting/sxw_rtt/hgicf_test.c'])
+SrcRemove(src, ['porting/sxw_rtt/hgics_relay.c'])
+if GetDepend('LIB_USING_WIFI_HUGEIC_USB') == False:
+	SrcRemove(src, ['porting/sxw_rtt/usb.c'])
+if GetDepend('LIB_USING_WIFI_HUGEIC_SDIO') == False:
+	SrcRemove(src, ['porting/sxw_rtt/sdio.c'])
+	
+
+LIBPATH = [cwd]
+CPPDEFINES = ['__RTOS__', 'SXW_RTT', 'CONFIG_HGIC_2G', 'SDIO_DRIVER_EXT']# Global macro definition
+if GetDepend('LIB_USING_WIFI_HUGEIC_SDIO') == True:
+	CPPDEFINES += ['CONFIG_HGIC_SDIO']
+	CPPDEFINES += ['CONFIG_SDIO_REINIT']
+	if GetDepend('LIB_USING_WIFI_HUGEIC_WORK_APSTA') == True:
+		LIBPATH = [os.path.join(cwd, 'liba/sdio/liba_apsta')]
+		src     += Glob('liba/sdio/liba_apsta/*.c')
+	if GetDepend('LIB_USING_WIFI_HUGEIC_WORK_TXRX_FLOWTEST') == True:
+		LIBPATH = [os.path.join(cwd, 'liba/sdio/liba_txrx_flow_test')]
+		src     += Glob('liba/sdio/liba_txrx_flow_test/*.c')
+	if GetDepend('LIB_USING_WIFI_HUGEIC_WORK_TX_FLOWTEST') == True:
+		LIBPATH = [os.path.join(cwd, 'liba/sdio/liba_tx_flow_test')]
+		src     += Glob('liba/sdio/liba_tx_flow_test/*.c')
+	if GetDepend('LIB_USING_WIFI_HUGEIC_WORK_P2P') == True:
+		LIBPATH = [os.path.join(cwd, 'liba/sdio/liba_p2p')]
+		src     += Glob('liba/sdio/liba_p2p/*.c')
+		
+if GetDepend('LIB_USING_WIFI_HUGEIC_USB') == True:
+	CPPDEFINES += ['CONFIG_HGIC_USB']
+	if GetDepend('LIB_USING_WIFI_HUGEIC_WORK_APSTA') == True:
+		LIBPATH = [os.path.join(cwd, 'liba/usb/liba_apsta')]
+		src     += Glob('liba/usb/liba_apsta/*.c')
+	if GetDepend('LIB_USING_WIFI_HUGEIC_WORK_TXRX_FLOWTEST') == True:
+		LIBPATH = [os.path.join(cwd, 'liba/usb/liba_txrx_flow_test')]
+		src     += Glob('liba/usb/liba_txrx_flow_test/*.c')
+	if GetDepend('LIB_USING_WIFI_HUGEIC_WORK_TX_FLOWTEST') == True:
+		LIBPATH = [os.path.join(cwd, 'liba/usb/liba_tx_flow_test')]
+		src     += Glob('liba/usb/liba_tx_flow_test/*.c')
+	if GetDepend('LIB_USING_WIFI_HUGEIC_WORK_P2P') == True:
+		LIBPATH = [os.path.join(cwd, 'liba/usb/liba_p2p')]
+		src     += Glob('liba/usb/liba_p2p/*.c')
+
+LIBS  = ['hgics', 'hgics-app', 'hgics-mac80211', 'hgics-bak']
+
+group = DefineGroup('HUGEIC', src, depend = ['LIB_USING_WIFI_HUGEIC'], LIBS = LIBS, LIBPATH = LIBPATH, CPPDEFINES = CPPDEFINES, CPPPATH = CPPPATH)
+
+Return('group')

@@ -1,0 +1,1517 @@
+menu "Hardware Drivers Config"
+
+	if SOC_GC9005
+		choice
+			prompt "GC9005 BGA Type"
+			default CHIP_200PINS
+			
+			config CHIP_100PINS
+				bool "BGA100"
+			config CHIP_200PINS
+				bool "BGA200"
+		endchoice
+		choice
+			prompt "GC9005 DDR Size"
+			default SOC_GC9005_DEBUG
+			
+			config SOC_GC9005_DDR_08MB
+				bool "8 MB"
+			config SOC_GC9005_DDR_16MB
+				bool "16 MB"
+			config SOC_GC9005_DDR_32MB
+				bool "32 MB"
+			config SOC_GC9005_DDR_64MB
+				bool "64 MB"
+			config SOC_GC9005_DEBUG
+				bool "DEBUG"
+		endchoice
+	endif
+
+	menu "Onboard Peripheral Drivers"
+		
+		config BSP_USING_UART_CONSOLE
+			bool "Enable UART CONSOLE"
+			select BSP_USING_UART
+			select BSP_USING_UART1
+			default y
+			
+	endmenu
+
+	menu "On-chip Peripheral Drivers"
+
+		menuconfig BSP_USING_UART
+			bool "Enable UART"
+			default y
+			select RT_USING_SERIAL
+			
+			if BSP_USING_UART
+				config BSP_USING_UART0
+					bool "Enable UART0"
+					default n
+					if BSP_USING_UART0
+						config BSP_UART0_TX_PIN_FUNC
+							int "the tx pin func(0~7) for uart0"
+							range 0 7
+							default 1
+						config BSP_UART0_TX_PIN
+							string "the tx pin name for uart0"
+							default "PB2"
+						config BSP_UART0_RX_PIN_FUNC
+							int "the rx pin func(0~7) for uart0"
+							range 0 7
+							default 1
+						config BSP_UART0_RX_PIN
+							string "the rx pin name for uart0"
+							default "PB3"
+						
+						config BSP_UART0_TX_USING_DMA
+							bool "Enable uart0 tx dma"
+							default n
+							if BSP_UART0_TX_USING_DMA
+								config UART0_TX_DMA_CHANNEL
+									int "the channel(0~7) of tx dma for uart0"
+									range 0 7
+									default 1
+							endif
+						config BSP_UART0_RX_USING_DMA
+							bool "Enable uart0 rx dma"
+							default n
+							if BSP_UART0_RX_USING_DMA
+								config UART0_RX_DMA_CHANNEL
+									int "the channel(0~7) of rx dma for uart0"
+									range 0 7
+									default 1
+							endif
+					endif
+			
+				config BSP_USING_UART1
+					bool "Enable UART1"
+					default n
+					if BSP_USING_UART1
+						config BSP_UART1_TX_PIN_FUNC
+							int "the tx pin func(0~7) for uart1"
+							range 0 7
+							default 1
+						config BSP_UART1_TX_PIN
+							string "the tx pin name for uart1"
+							default "PB20"
+						config BSP_UART1_RX_PIN_FUNC
+							int "the rx pin func(0~7) for uart1"
+							range 0 7
+							default 1
+						config BSP_UART1_RX_PIN
+							string "the rx pin name for uart1"
+							default "PB21"
+						
+						config BSP_UART1_TX_USING_DMA
+							bool "Enable uart1 tx dma"
+							default n
+							if BSP_UART1_TX_USING_DMA
+								config UART1_TX_DMA_CHANNEL
+									int "the channel(0~7) of tx dma for uart1"
+									range 0 7
+									default 1
+							endif
+						config BSP_UART1_RX_USING_DMA
+							bool "Enable uart1 rx dma"
+							default n
+							if BSP_UART1_RX_USING_DMA
+								config UART1_RX_DMA_CHANNEL
+									int "the channel(0~7) of rx dma for uart1"
+									range 0 7
+									default 1
+							endif
+					endif
+					
+				config BSP_USING_UART2
+					bool "Enable UART2"
+					default n
+					if BSP_USING_UART2
+						config BSP_UART2_TX_PIN_FUNC
+							int "the tx pin func(0~7) for uart2"
+							range 0 7
+							default 1
+						config BSP_UART2_TX_PIN
+							string "the tx pin name for uart2"
+							default "PB20"
+						config BSP_UART2_RX_PIN_FUNC
+							int "the rx pin func(0~7) for uart2"
+							range 0 7
+							default 1
+						config BSP_UART2_RX_PIN
+							string "the rx pin name for uart2"
+							default "PB21"
+						
+						config BSP_UART2_TX_USING_DMA
+							bool "Enable uart2 tx dma"
+							default n
+							if BSP_UART2_TX_USING_DMA
+								config UART2_TX_DMA_CHANNEL
+									int "the channel(0~7) of tx dma for uart2"
+									range 0 7
+									default 1
+							endif
+						config BSP_UART2_RX_USING_DMA
+							bool "Enable uart2 rx dma"
+							default n
+							if BSP_UART2_RX_USING_DMA
+								config UART2_RX_DMA_CHANNEL
+									int "the channel(0~7) of rx dma for uart2"
+									range 0 7
+									default 1
+							endif
+					endif
+					
+				config BSP_USING_UART3
+					bool "Enable UART3"
+					default n
+					if BSP_USING_UART3
+						config BSP_UART3_TX_PIN_FUNC
+							int "the tx pin func(0~7) for uart3"
+							range 0 7
+							default 1
+						config BSP_UART3_TX_PIN
+							string "the tx pin name for uart3"
+							default "PB20"
+						config BSP_UART3_RX_PIN_FUNC
+							int "the rx pin func(0~7) for uart3"
+							range 0 7
+							default 1
+						config BSP_UART3_RX_PIN
+							string "the rx pin name for uart3"
+							default "PB21"
+						
+						config BSP_UART3_TX_USING_DMA
+							bool "Enable uart3 tx dma"
+							default n
+							if BSP_UART3_TX_USING_DMA
+								config UART3_TX_DMA_CHANNEL
+									int "the channel(0~7) of tx dma for uart3"
+									range 0 7
+									default 1
+							endif
+						config BSP_UART3_RX_USING_DMA
+							bool "Enable uart3 rx dma"
+							default n
+							if BSP_UART3_RX_USING_DMA
+								config UART3_RX_DMA_CHANNEL
+									int "the channel(0~7) of rx dma for uart3"
+									range 0 7
+									default 1
+							endif
+					endif
+					
+				config BSP_USING_UART4
+					bool "Enable UART4"
+					default n
+					if BSP_USING_UART4
+						config BSP_UART4_TX_PIN_FUNC
+							int "the tx pin func(0~7) for uart4"
+							range 0 7
+							default 1
+						config BSP_UART4_TX_PIN
+							string "the tx pin name for uart4"
+							default "PB20"
+						config BSP_UART4_RX_PIN_FUNC
+							int "the rx pin func(0~7) for uart4"
+							range 0 7
+							default 1
+						config BSP_UART4_RX_PIN
+							string "the rx pin name for uart4"
+							default "PB21"
+						
+						config BSP_UART4_TX_USING_DMA
+							bool "Enable uart4 tx dma"
+							default n
+							if BSP_UART4_TX_USING_DMA
+								config UART4_TX_DMA_CHANNEL
+									int "the channel(0~7) of tx dma for uart4"
+									range 0 7
+									default 1
+							endif
+						config BSP_UART4_RX_USING_DMA
+							bool "Enable uart4 rx dma"
+							default n
+							if BSP_UART4_RX_USING_DMA
+								config UART4_RX_DMA_CHANNEL
+									int "the channel(0~7) of rx dma for uart4"
+									range 0 7
+									default 1
+							endif
+					endif
+
+				config BSP_USING_UART5
+					bool "Enable UART5"
+					default n
+					if BSP_USING_UART5
+						config BSP_UART5_TX_PIN_FUNC
+							int "the tx pin func(0~7) for uart5"
+							range 0 7
+							default 1
+						config BSP_UART5_TX_PIN
+							string "the tx pin name for uart5"
+							default "PB22"
+						config BSP_UART5_RX_PIN_FUNC
+							int "the rx pin func(0~7) for uart5"
+							range 0 7
+							default 1
+						config BSP_UART5_RX_PIN
+							string "the rx pin name for uart5"
+							default "PB23"
+						
+						config BSP_UART5_TX_USING_DMA
+							bool "Enable uart5 tx dma"
+							default n
+							if BSP_UART5_TX_USING_DMA
+								config UART5_TX_DMA_CHANNEL
+									int "the channel(0~7) of tx dma for uart5"
+									range 0 7
+									default 1
+							endif
+						config BSP_UART5_RX_USING_DMA
+							bool "Enable uart5 rx dma"
+							default n
+							if BSP_UART5_RX_USING_DMA
+								config UART5_RX_DMA_CHANNEL
+									int "the channel(0~7) of rx dma for uart5"
+									range 0 7
+									default 1
+							endif
+					endif
+			endif
+
+		menuconfig BSP_USING_SDIO
+			bool "Enable SDIO"
+			default n
+			select RT_USING_SDIO
+			if BSP_USING_SDIO
+				choice
+			        prompt "SDIO Host Speed Mode"
+			        default BSP_SDIO_HIGH_SPEED_ENABLE
+			        
+					config BSP_SDIO_FULL_SPEED_ENABLE
+				     	bool "Full Speed(400KHz~24MHz)"
+			        
+					config BSP_SDIO_HIGH_SPEED_ENABLE
+				     	bool "High Speed(400KHz~48MHz)"
+				endchoice
+				
+				if BSP_SDIO_FULL_SPEED_ENABLE
+					config BSP_SDIO_CLOCK_HZ
+				     	int "SDIO Host work clock frequency[Hz]"
+	                    range 400000 24000000
+				     	default 24000000
+				endif
+				if BSP_SDIO_HIGH_SPEED_ENABLE
+					config BSP_SDIO_CLOCK_HZ
+				     	int "SDIO Host work clock frequency[Hz]"
+	                    range 400000 48000000
+				     	default 48000000
+				endif
+					
+				config BSP_USING_SDIO0
+					bool "Enable SDIO0"
+					default n
+					if BSP_USING_SDIO0
+						config BSP_SDIO0_WP_PIN_FUNC
+							int "the wp pin func(0~7) for sdio0"
+							range 0 7
+							default 6
+						config BSP_SDIO0_WP_PIN
+							string "the wp pin name for sdio0"
+							default "PB24"
+							
+						config BSP_SDIO0_CLK_PIN_FUNC
+							int "the clk pin func(0~7) for sdio0"
+							range 0 7
+							default 6
+						config BSP_SDIO0_CLK_PIN
+							string "the clk pin name for sdio0"
+							default "PB25"
+							
+						config BSP_SDIO0_CMD_PIN_FUNC
+							int "the cmd pin func(0~7) for sdio0"
+							range 0 7
+							default 6
+						config BSP_SDIO0_CMD_PIN
+							string "the cmd pin name for sdio0"
+							default "PB26"
+							
+						config BSP_SDIO0_D0_PIN_FUNC
+							int "the d0 pin func(0~7) for sdio0"
+							range 0 7
+							default 6
+						config BSP_SDIO0_D0_PIN
+							string "the d0 pin name for sdio0"
+							default "PB27"
+							
+						config BSP_SDIO0_D1_PIN_FUNC
+							int "the d1 pin func(0~7) for sdio0"
+							range 0 7
+							default 6
+						config BSP_SDIO0_D1_PIN
+							string "the d1 pin name for sdio0"
+							default "PB28"
+							
+						config BSP_SDIO0_D2_PIN_FUNC
+							int "the d2 pin func(0~7) for sdio0"
+							range 0 7
+							default 6
+						config BSP_SDIO0_D2_PIN
+							string "the d2 pin name for sdio0"
+							default "PB29"
+							
+						config BSP_SDIO0_D3_PIN_FUNC
+							int "the d3 pin func(0~7) for sdio0"
+							range 0 7
+							default 6
+						config BSP_SDIO0_D3_PIN
+							string "the d3 pin name for sdio0"
+							default "PB30"
+							
+						config BSP_SDIO0_CD_PIN_FUNC
+							int "the cd pin func(0~7) for sdio0"
+							range 0 7
+							default 6
+						config BSP_SDIO0_CD_PIN
+							string "the cd pin name for sdio0"
+							default "PB31"
+					endif
+				config BSP_USING_SDIO1
+					bool "Enable SDIO1"
+					default n
+					if BSP_USING_SDIO1
+						config BSP_SDIO1_WP_PIN_FUNC
+							int "the wp pin func(0~7) for sdio1"
+							range 0 7
+							default 4
+						config BSP_SDIO1_WP_PIN
+							string "the wp pin name for sdio1"
+							default "PC24"
+							
+						config BSP_SDIO1_CLK_PIN_FUNC
+							int "the clk pin func(0~7) for sdio1"
+							range 0 7
+							default 4
+						config BSP_SDIO1_CLK_PIN
+							string "the clk pin name for sdio1"
+							default "PC25"
+							
+						config BSP_SDIO1_CMD_PIN_FUNC
+							int "the cmd pin func(0~7) for sdio1"
+							range 0 7
+							default 4
+						config BSP_SDIO1_CMD_PIN
+							string "the cmd pin name for sdio1"
+							default "PC26"
+							
+						config BSP_SDIO1_D0_PIN_FUNC
+							int "the d0 pin func(0~7) for sdio1"
+							range 0 7
+							default 4
+						config BSP_SDIO1_D0_PIN
+							string "the d0 pin name for sdio1"
+							default "PC27"
+							
+						config BSP_SDIO1_D1_PIN_FUNC
+							int "the d1 pin func(0~7) for sdio1"
+							range 0 7
+							default 4
+						config BSP_SDIO1_D1_PIN
+							string "the d1 pin name for sdio1"
+							default "PC28"
+							
+						config BSP_SDIO1_D2_PIN_FUNC
+							int "the d2 pin func(0~7) for sdio1"
+							range 0 7
+							default 4
+						config BSP_SDIO1_D2_PIN
+							string "the d2 pin name for sdio1"
+							default "PC29"
+							
+						config BSP_SDIO1_D3_PIN_FUNC
+							int "the d3 pin func(0~7) for sdio1"
+							range 0 7
+							default 4
+						config BSP_SDIO1_D3_PIN
+							string "the d3 pin name for sdio1"
+							default "PC30"
+							
+						config BSP_SDIO1_CD_PIN_FUNC
+							int "the cd pin func(0~7) for sdio1"
+							range 0 7
+							default 4
+						config BSP_SDIO1_CD_PIN
+							string "the cd pin name for sdio1"
+							default "PC31"
+					endif
+			endif
+
+		menuconfig BSP_USING_CAN
+			bool "Enable CAN"
+			default n
+			select RT_USING_CAN
+			if BSP_USING_CAN
+				config BSP_USING_CAN0
+					bool "Enable CAN0"
+					default n
+					if BSP_USING_CAN0
+						config BSP_CAN0_TX_PIN_FUNC
+							int "the tx pin func(0~7) for can0"
+							range 0 7
+							default 1
+						config BSP_CAN0_TX_PIN
+							string "the tx pin name for can0"
+							default "PC28"
+						config BSP_CAN0_RX_PIN_FUNC
+							int "the rx pin func(0~7) for can0"
+							range 0 7
+							default 1
+						config BSP_CAN0_RX_PIN
+							string "the rx pin name for can0"
+							default "PC29"
+					endif
+				config BSP_USING_CAN1
+					bool "Enable CAN1"
+					default n
+					if BSP_USING_CAN1
+						config BSP_CAN1_TX_PIN_FUNC
+							int "the tx pin func(0~7) for can1"
+							range 0 7
+							default 1
+						config BSP_CAN1_TX_PIN
+							string "the tx pin name for can1"
+							default "PC30"
+						config BSP_CAN1_RX_PIN_FUNC
+							int "the rx pin func(0~7) for can1"
+							range 0 7
+							default 1
+						config BSP_CAN1_RX_PIN
+							string "the rx pin name for can1"
+							default "PC31"
+					endif
+			endif
+			
+		menuconfig BSP_USING_CANFD
+			bool "Enable CANFD"
+			default n
+			select RT_USING_CANFD
+			if BSP_USING_CANFD
+				config BSP_USING_CANFD0
+					bool "Enable CANFD0"
+					default n
+					if BSP_USING_CANFD0
+						config BSP_CANFD0_TX_PIN_FUNC
+							int "the tx pin func(0~7) for canfd0"
+							range 0 7
+							default 1
+						config BSP_CANFD0_TX_PIN
+							string "the tx pin name for canfd0"
+							default "PA0"
+						config BSP_CANFD0_RX_PIN_FUNC
+							int "the rx pin func(0~7) for canfd0"
+							range 0 7
+							default 1
+						config BSP_CANFD0_RX_PIN
+							string "the rx pin name for canfd0"
+							default "PA1"
+					endif
+				config BSP_USING_CANFD1
+					bool "Enable CANFD1"
+					default n
+					if BSP_USING_CANFD1
+						config BSP_CANFD1_TX_PIN_FUNC
+							int "the tx pin func(0~7) for canfd1"
+							range 0 7
+							default 1
+						config BSP_CANFD1_TX_PIN
+							string "the tx pin name for canfd1"
+							default "PA2"
+						config BSP_CANFD1_RX_PIN_FUNC
+							int "the rx pin func(0~7) for canfd1"
+							range 0 7
+							default 1
+						config BSP_CANFD1_RX_PIN
+							string "the rx pin name for canfd1"
+							default "PA3"
+					endif
+			endif
+			
+		menuconfig BSP_USING_I2C
+			bool "Enable I2C"
+			default n
+			select RT_USING_I2C
+			if BSP_USING_I2C
+				config BSP_USING_I2C0
+					bool "Enable I2C0"
+					default n
+					if BSP_USING_I2C0
+						config BSP_I2C0_SCL_PIN_FUNC
+							int "the scl pin func(0~7) for i2c0"
+							range 0 7
+							default 1
+						config BSP_I2C0_SCL_PIN
+							string "the scl pin name for i2c0"
+							default "PB0"
+						config BSP_I2C0_SDA_PIN_FUNC
+							int "the sda pin func(0~7) for i2c0"
+							range 0 7
+							default 1
+						config BSP_I2C0_SDA_PIN
+							string "the sda pin name for i2c0"
+							default "PB1"
+					endif
+				config BSP_USING_I2C1
+					bool "Enable I2C1"
+					default n
+					if BSP_USING_I2C1
+						config BSP_I2C1_SCL_PIN_FUNC
+							int "the scl pin func(0~7) for i2c1"
+							range 0 7
+							default 1
+						config BSP_I2C1_SCL_PIN
+							string "the scl pin name for i2c1"
+							default "PB18"
+						config BSP_I2C1_SDA_PIN_FUNC
+							int "the sda pin func(0~7) for i2c1"
+							range 0 7
+							default 1
+						config BSP_I2C1_SDA_PIN
+							string "the sda pin name for i2c1"
+							default "PB19"
+					endif
+				config BSP_USING_I2C2
+					bool "Enable I2C2"
+					default n
+					if BSP_USING_I2C2
+						config BSP_I2C2_SCL_PIN_FUNC
+							int "the scl pin func(0~7) for i2c2"
+							range 0 7
+							default 2
+						config BSP_I2C2_SCL_PIN
+							string "the scl pin name for i2c2"
+							default "PB10"
+						config BSP_I2C2_SDA_PIN_FUNC
+							int "the sda pin func(0~7) for i2c2"
+							range 0 7
+							default 2
+						config BSP_I2C2_SDA_PIN
+							string "the sda pin name for i2c2"
+							default "PB11"
+					endif
+				config BSP_USING_I2C3
+					bool "Enable I2C3"
+					default n
+					if BSP_USING_I2C3
+						config BSP_I2C3_SCL_PIN_FUNC
+							int "the scl pin func(0~7) for i2c3"
+							range 0 7
+							default 5
+						config BSP_I2C3_SCL_PIN
+							string "the scl pin name for i2c3"
+							default "PB2"
+						config BSP_I2C3_SDA_PIN_FUNC
+							int "the sda pin func(0~7) for i2c3"
+							range 0 7
+							default 5
+						config BSP_I2C3_SDA_PIN
+							string "the sda pin name for i2c3"
+							default "PB3"
+					endif
+			endif
+			
+		menuconfig BSP_USING_SPI
+			bool "Enable SPI"
+			default n
+			select RT_USING_SPI
+			if BSP_USING_SPI
+				config BSP_SPI_USING_DMA
+				    bool "Enable SPI DMA Mode"
+				    default n
+				config BSP_USING_SPI0
+					bool "Enable SPI0"
+					default n
+					if BSP_USING_SPI0
+						config BSP_SPI0_SCK_PIN_FUNC
+							int "the sck pin func(0~7) for spi0"
+							range 0 7
+							default 1
+						config BSP_SPI0_SCK_PIN
+							string "the sck pin name for spi0"
+							default "PB6"
+						config BSP_SPI0_NSS_PIN_FUNC
+							int "the nss pin func(0~7) for spi0"
+							range 0 7
+							default 1
+						config BSP_SPI0_NSS_PIN
+							string "the nss pin name for spi0"
+							default "PB7"
+						config BSP_SPI0_MOSI_PIN_FUNC
+							int "the mosi pin func(0~7) for spi0"
+							range 0 7
+							default 1
+						config BSP_SPI0_MOSI_PIN
+							string "the mosi pin name for spi0"
+							default "PB8"
+						config BSP_SPI0_MISO_PIN_FUNC
+							int "the miso pin func(0~7) for spi0"
+							range 0 7
+							default 1
+						config BSP_SPI0_MISO_PIN
+							string "the miso pin name for spi0"
+							default "PB9"
+							
+						config BSP_SPI0_TX_USING_DMA
+							bool "Enable spi0 tx dma"
+							default n
+							if BSP_SPI0_TX_USING_DMA
+								config SPI0_TX_DMA_CHANNEL
+									int "the channel(0~7) of tx dma for spi0"
+									range 0 7
+									default 1
+							endif
+						config BSP_SPI0_RX_USING_DMA
+							bool "Enable spi0 rx dma"
+							default n
+							if BSP_SPI0_RX_USING_DMA
+								config SPI0_RX_DMA_CHANNEL
+									int "the channel(0~7) of rx dma for spi0"
+									range 0 7
+									default 1
+							endif
+					endif
+				config BSP_USING_SPI1
+					bool "Enable SPI1"
+					default n
+					if BSP_USING_SPI1
+						config BSP_SPI1_SCK_PIN_FUNC
+							int "the sck pin func(0~7) for spi1"
+							range 0 7
+							default 1
+						config BSP_SPI1_SCK_PIN
+							string "the sck pin name for spi1"
+							default "PB14"
+						config BSP_SPI1_NSS_PIN_FUNC
+							int "the nss pin func(0~7) for spi1"
+							range 0 7
+							default 1
+						config BSP_SPI1_NSS_PIN
+							string "the nss pin name for spi1"
+							default "PB15"
+						config BSP_SPI1_MOSI_PIN_FUNC
+							int "the mosi pin func(0~7) for spi1"
+							range 0 7
+							default 1
+						config BSP_SPI1_MOSI_PIN
+							string "the mosi pin name for spi1"
+							default "PB16"
+						config BSP_SPI1_MISO_PIN_FUNC
+							int "the miso pin func(0~7) for spi1"
+							range 0 7
+							default 1
+						config BSP_SPI1_MISO_PIN
+							string "the miso pin name for spi1"
+							default "PB17"
+							
+						config BSP_SPI1_TX_USING_DMA
+							bool "Enable spi1 tx dma"
+							default n
+							if BSP_SPI1_TX_USING_DMA
+								config SPI1_TX_DMA_CHANNEL
+									int "the channel(0~7) of tx dma for spi0"
+									range 0 7
+									default 1
+							endif
+						config BSP_SPI1_RX_USING_DMA
+							bool "Enable spi1 rx dma"
+							default n
+							if BSP_SPI1_RX_USING_DMA
+								config SPI1_RX_DMA_CHANNEL
+									int "the channel(0~7) of rx dma for spi0"
+									range 0 7
+									default 1
+							endif
+					endif
+				config BSP_USING_SPI2
+					bool "Enable SPI2"
+					default n
+					if BSP_USING_SPI2
+						config BSP_SPI2_SCK_PIN_FUNC
+							int "the sck pin func(0~7) for spi2"
+							range 0 7
+							default 1
+						config BSP_SPI2_SCK_PIN
+							string "the sck pin name for spi2"
+							default "PB24"
+						config BSP_SPI2_NSS_PIN_FUNC
+							int "the nss pin func(0~7) for spi2"
+							range 0 7
+							default 1
+						config BSP_SPI2_NSS_PIN
+							string "the nss pin name for spi2"
+							default "PB25"
+						config BSP_SPI2_MOSI_PIN_FUNC
+							int "the mosi pin func(0~7) for spi2"
+							range 0 7
+							default 1
+						config BSP_SPI2_MOSI_PIN
+							string "the mosi pin name for spi2"
+							default "PB26"
+						config BSP_SPI2_MISO_PIN_FUNC
+							int "the miso pin func(0~7) for spi2"
+							range 0 7
+							default 1
+						config BSP_SPI2_MISO_PIN
+							string "the miso pin name for spi2"
+							default "PB27"
+							
+						config BSP_SPI2_TX_USING_DMA
+							bool "Enable spi2 tx dma"
+							default n
+							if BSP_SPI2_TX_USING_DMA
+								config SPI2_TX_DMA_CHANNEL
+									int "the channel(0~7) of tx dma for spi0"
+									range 0 7
+									default 1
+							endif
+						config BSP_SPI2_RX_USING_DMA
+							bool "Enable spi2 rx dma"
+							default n
+							if BSP_SPI2_RX_USING_DMA
+								config SPI2_RX_DMA_CHANNEL
+									int "the channel(0~7) of rx dma for spi0"
+									range 0 7
+									default 1
+							endif
+					endif
+				config BSP_USING_SPI3
+					bool "Enable SPI3"
+					default n
+					if BSP_USING_SPI3
+						config BSP_SPI3_SCK_PIN_FUNC
+							int "the sck pin func(0~7) for spi3"
+							range 0 7
+							default 1
+						config BSP_SPI3_SCK_PIN
+							string "the sck pin name for spi3"
+							default "PB28"
+						config BSP_SPI3_NSS_PIN_FUNC
+							int "the nss pin func(0~7) for spi3"
+							range 0 7
+							default 1
+						config BSP_SPI3_NSS_PIN
+							string "the nss pin name for spi3"
+							default "PB29"
+						config BSP_SPI3_MOSI_PIN_FUNC
+							int "the mosi pin func(0~7) for spi3"
+							range 0 7
+							default 1
+						config BSP_SPI3_MOSI_PIN
+							string "the mosi pin name for spi3"
+							default "PB30"
+						config BSP_SPI3_MISO_PIN_FUNC
+							int "the miso pin func(0~7) for spi3"
+							range 0 7
+							default 1
+						config BSP_SPI3_MISO_PIN
+							string "the miso pin name for spi3"
+							default "PB31"
+							
+						config BSP_SPI3_TX_USING_DMA
+							bool "Enable spi3 tx dma"
+							default n
+							if BSP_SPI3_TX_USING_DMA
+								config SPI3_TX_DMA_CHANNEL
+									int "the channel(0~7) of tx dma for spi0"
+									range 0 7
+									default 1
+							endif
+						config BSP_SPI3_RX_USING_DMA
+							bool "Enable spi3 rx dma"
+							default n
+							if BSP_SPI3_RX_USING_DMA
+								config SPI3_RX_DMA_CHANNEL
+									int "the channel(0~7) of rx dma for spi0"
+									range 0 7
+									default 1
+							endif
+					endif
+				config BSP_USING_SPI4
+					bool "Enable SPI4"
+					default n
+					if BSP_USING_SPI4
+						config BSP_SPI4_SCK_PIN_FUNC
+							int "the sck pin func(0~7) for spi4"
+							range 0 7
+							default 3
+						config BSP_SPI4_SCK_PIN
+							string "the sck pin name for spi4"
+							default "PB27"
+						config BSP_SPI4_NSS_PIN_FUNC
+							int "the nss pin func(0~7) for spi4"
+							range 0 7
+							default 3
+						config BSP_SPI4_NSS_PIN
+							string "the nss pin name for spi4"
+							default "PB28"
+						config BSP_SPI4_MOSI_PIN_FUNC
+							int "the mosi pin func(0~7) for spi4"
+							range 0 7
+							default 3
+						config BSP_SPI4_MOSI_PIN
+							string "the mosi pin name for spi4"
+							default "PB29"
+						config BSP_SPI4_MISO_PIN_FUNC
+							int "the miso pin func(0~7) for spi4"
+							range 0 7
+							default 3
+						config BSP_SPI4_MISO_PIN
+							string "the miso pin name for spi4"
+							default "PB30"
+							
+						config BSP_SPI4_TX_USING_DMA
+							bool "Enable spi4 tx dma"
+							default n
+							if BSP_SPI4_TX_USING_DMA
+								config SPI4_TX_DMA_CHANNEL
+									int "the channel(0~7) of tx dma for spi4"
+									range 0 7
+									default 1
+							endif
+						config BSP_SPI4_RX_USING_DMA
+							bool "Enable spi4 rx dma"
+							default n
+							if BSP_SPI4_RX_USING_DMA
+								config SPI4_RX_DMA_CHANNEL
+									int "the channel(0~7) of rx dma for spi4"
+									range 0 7
+									default 1
+							endif
+					endif
+			endif
+			
+		menuconfig BSP_USING_GPIO
+			bool "Enable GPIO"
+			default y
+			select RT_USING_PIN
+			if BSP_USING_GPIO
+				config BSP_USING_GPIOA
+					bool "Enable GPIOA"
+					default y
+				config BSP_USING_GPIOB
+					bool "Enable GPIOB"
+					default y
+				config BSP_USING_GPIOC
+					bool "Enable GPIOC"
+					default y
+				config BSP_USING_GPIOD
+					bool "Enable GPIOD"
+					default y
+			endif
+			
+		menuconfig BSP_USING_AUDIO
+			bool "Enable AUDIO"
+			default n
+			select RT_USING_AUDIO
+			if BSP_USING_AUDIO
+				config BSP_AUDIO_USE_HARD_CODEC
+					bool "Enable audio hardware codec"
+					default n
+				config BSP_AUDIO_USING_BCLK_PIN
+					bool "Enable audio bclk pin"
+					default n
+					if BSP_AUDIO_USING_BCLK_PIN
+						config BSP_AUDIO_I2S_BCLK_PIN_FUNC
+							int "the bclk pin func(0~7) for i2s"
+							range 0 7
+							default 5
+						config BSP_AUDIO_I2S_BCLK_PIN
+							string "the bclk pin name for i2s"
+							default "PB28"
+					endif
+				config BSP_AUDIO_USING_WS_PIN
+					bool "Enable audio ws pin"
+					default n
+					if BSP_AUDIO_USING_WS_PIN
+						config BSP_AUDIO_I2S_WS_PIN_FUNC
+							int "the ws pin func(0~7) for i2s"
+							range 0 7
+							default 5
+						config BSP_AUDIO_I2S_WS_PIN
+							string "the ws pin name for i2s"
+							default "PB29"
+					endif
+				config BSP_AUDIO_USING_SD0_PIN
+					bool "Enable audio sd0 pin"
+					default n
+					if BSP_AUDIO_USING_SD0_PIN
+						config BSP_AUDIO_I2S_SD0_PIN_FUNC
+							int "the sd0 pin func(0~7) for i2s"
+							range 0 7
+							default 5
+						config BSP_AUDIO_I2S_SD0_PIN
+							string "the sd0 pin name for i2s"
+							default "PB30"
+					endif
+					
+				config BSP_AUDIO_USING_DMA
+					bool "Enable audio dma"
+					default y
+					if BSP_AUDIO_USING_DMA
+						config BSP_AUDIO_TX_USING_DMA
+							bool "Enable audio tx dma"
+							default n
+						if BSP_AUDIO_TX_USING_DMA
+							config AUDIO_TX_DMA_CHANNEL
+								int "the channel(0~7) of tx dma for i2s"
+								range 0 7
+								default 1
+						endif
+					endif
+			endif
+
+		menuconfig BSP_USING_RTC
+			bool "Enable RTC"
+			default n
+			select RT_USING_RTC
+			
+		menuconfig BSP_USING_IWDG
+			bool "Enable IWDT"
+			default n
+			select RT_USING_WDT
+			
+		menuconfig BSP_USING_TIM
+			bool "Enable TIM"
+			default n
+			select RT_USING_TIM
+			
+			if BSP_USING_TIM
+				config BSP_USING_TIM0
+					bool "Enable TIM0"
+					default n
+				if BSP_USING_TIM0
+					if RT_USING_PWM
+						config BSP_USING_PWM0
+							bool "Enable TIM0 PWM"
+							default n
+						if BSP_USING_PWM0
+							config BSP_USING_PWM0_CH1
+								bool "Enable TIM0 PWM Channel 1"
+								default n
+							if BSP_USING_PWM0_CH1
+								config BSP_PWM0_CH1_PIN_FUNC
+									int "the channel 1 pin func(0~7) for PWM0"
+									range 0 7
+									default 4
+								config BSP_PWM0_CH1_PIN
+									string "the channel 1 pin name for PWM0"
+									default "PB0"
+							endif
+							config BSP_USING_PWM0_CH2
+								bool "Enable TIM0 PWM Channel 2"
+								default n
+							if BSP_USING_PWM0_CH2
+								config BSP_PWM0_CH2_PIN_FUNC
+									int "the channel 2 pin func(0~7) for PWM0"
+									range 0 7
+									default 4
+								config BSP_PWM0_CH2_PIN
+									string "the channel 2 pin name for PWM0"
+									default "PB2"
+							endif
+							config BSP_USING_PWM0_CH3
+								bool "Enable TIM0 PWM Channel 3"
+								default n
+							if BSP_USING_PWM0_CH3
+								config BSP_PWM0_CH3_PIN_FUNC
+									int "the channel 3 pin func(0~7) for PWM0"
+									range 0 7
+									default 4
+								config BSP_PWM0_CH3_PIN
+									string "the channel 3 pin name for PWM0"
+									default "PB4"
+							endif
+							config BSP_USING_PWM0_CH4
+								bool "Enable TIM0 PWM Channel 4"
+								default n
+							if BSP_USING_PWM0_CH4
+								config BSP_PWM0_CH4_PIN_FUNC
+									int "the channel 4 pin func(0~7) for PWM0"
+									range 0 7
+									default 4
+								config BSP_PWM0_CH4_PIN
+									string "the channel 4 pin name for PWM0"
+									default "PB6"
+							endif
+						endif
+					endif
+				endif
+				config BSP_USING_TIM1
+					bool "Enable TIM1"
+					default n
+				if BSP_USING_TIM1
+					if RT_USING_PWM
+						config BSP_USING_PWM1
+							bool "Enable TIM1 PWM"
+							default n
+						if BSP_USING_PWM1
+							config BSP_USING_PWM1_CH1
+								bool "Enable TIM1 PWM Channel 1"
+								default n
+							if BSP_USING_PWM1_CH1
+								config BSP_PWM1_CH1_PIN_FUNC
+									int "the channel 1 pin func(0~7) for PWM1"
+									range 0 7
+									default 4
+								config BSP_PWM1_CH1_PIN
+									string "the channel 1 pin name for PWM1"
+									default "PB7"
+							endif
+							config BSP_USING_PWM1_CH2
+								bool "Enable TIM1 PWM Channel 2"
+								default n
+							if BSP_USING_PWM1_CH2
+								config BSP_PWM1_CH2_PIN_FUNC
+									int "the channel 2 pin func(0~7) for PWM1"
+									range 0 7
+									default 4
+								config BSP_PWM1_CH2_PIN
+									string "the channel 2 pin name for PWM1"
+									default "PB8"
+							endif
+							config BSP_USING_PWM1_CH3
+								bool "Enable TIM1 PWM Channel 3"
+								default n
+							if BSP_USING_PWM1_CH3
+								config BSP_PWM1_CH3_PIN_FUNC
+									int "the channel 3 pin func(0~7) for PWM1"
+									range 0 7
+									default 4
+								config BSP_PWM1_CH3_PIN
+									string "the channel 3 pin name for PWM1"
+									default "PB9"
+							endif
+							config BSP_USING_PWM1_CH4
+								bool "Enable TIM1 PWM Channel 4"
+								default n
+							if BSP_USING_PWM1_CH4
+								config BSP_PWM1_CH4_PIN_FUNC
+									int "the channel 4 pin func(0~7) for PWM1"
+									range 0 7
+									default 4
+								config BSP_PWM1_CH4_PIN
+									string "the channel 4 pin name for PWM1"
+									default "PB10"
+							endif
+						endif
+					endif
+				endif
+				config BSP_USING_TIM2
+					bool "Enable TIM2"
+					default n
+				if BSP_USING_TIM2
+					if RT_USING_PWM
+						config BSP_USING_PWM2
+							bool "Enable TIM2 PWM"
+							default n
+						if BSP_USING_PWM2
+							config BSP_USING_PWM2_CH1
+								bool "Enable TIM2 PWM Channel 1"
+								default n
+							if BSP_USING_PWM2_CH1
+								config BSP_PWM2_CH1_PIN_FUNC
+									int "the channel 1 pin func(0~7) for PWM2"
+									range 0 7
+									default 4
+								config BSP_PWM2_CH1_PIN
+									string "the channel 1 pin name for PWM2"
+									default "PB11"
+							endif
+							config BSP_USING_PWM2_CH2
+								bool "Enable TIM2 PWM Channel 2"
+								default n
+							if BSP_USING_PWM2_CH2
+								config BSP_PWM2_CH2_PIN_FUNC
+									int "the channel 2 pin func(0~7) for PWM2"
+									range 0 7
+									default 4
+								config BSP_PWM2_CH2_PIN
+									string "the channel 2 pin name for PWM2"
+									default "PB12"
+							endif
+							config BSP_USING_PWM2_CH3
+								bool "Enable TIM2 PWM Channel 3"
+								default n
+							if BSP_USING_PWM2_CH3
+								config BSP_PWM2_CH3_PIN_FUNC
+									int "the channel 3 pin func(0~7) for PWM2"
+									range 0 7
+									default 4
+								config BSP_PWM2_CH3_PIN
+									string "the channel 3 pin name for PWM2"
+									default "PB13"
+							endif
+							config BSP_USING_PWM2_CH4
+								bool "Enable TIM2 PWM Channel 4"
+								default n
+							if BSP_USING_PWM2_CH4
+								config BSP_PWM2_CH4_PIN_FUNC
+									int "the channel 4 pin func(0~7) for PWM2"
+									range 0 7
+									default 4
+								config BSP_PWM2_CH4_PIN
+									string "the channel 4 pin name for PWM2"
+									default "PB14"
+							endif
+						endif
+					endif
+				endif
+				config BSP_USING_TIM3
+					bool "Enable TIM3"
+					default n
+				if BSP_USING_TIM3
+					if RT_USING_PWM
+						config BSP_USING_PWM3
+							bool "Enable TIM3 PWM"
+							default n
+						if BSP_USING_PWM3
+							config BSP_USING_PWM3_CH1
+								bool "Enable TIM3 PWM Channel 1"
+								default n
+							if BSP_USING_PWM3_CH1
+								config BSP_PWM3_CH1_PIN_FUNC
+									int "the channel 1 pin func(0~7) for PWM3"
+									range 0 7
+									default 4
+								config BSP_PWM3_CH1_PIN
+									string "the channel 1 pin name for PWM3"
+									default "PB15"
+							endif
+							config BSP_USING_PWM3_CH2
+								bool "Enable TIM3 PWM Channel 2"
+								default n
+							if BSP_USING_PWM3_CH2
+								config BSP_PWM3_CH2_PIN_FUNC
+									int "the channel 2 pin func(0~7) for PWM3"
+									range 0 7
+									default 4
+								config BSP_PWM3_CH2_PIN
+									string "the channel 2 pin name for PWM3"
+									default "PB16"
+							endif
+							config BSP_USING_PWM3_CH3
+								bool "Enable TIM3 PWM Channel 3"
+								default n
+							if BSP_USING_PWM3_CH3
+								config BSP_PWM3_CH3_PIN_FUNC
+									int "the channel 3 pin func(0~7) for PWM3"
+									range 0 7
+									default 4
+								config BSP_PWM3_CH3_PIN
+									string "the channel 3 pin name for PWM3"
+									default "PB17"
+							endif
+							config BSP_USING_PWM3_CH4
+								bool "Enable TIM3 PWM Channel 4"
+								default n
+							if BSP_USING_PWM3_CH4
+								config BSP_PWM3_CH4_PIN_FUNC
+									int "the channel 4 pin func(0~7) for PWM3"
+									range 0 7
+									default 4
+								config BSP_PWM3_CH4_PIN
+									string "the channel 4 pin name for PWM3"
+									default "PB18"
+							endif
+						endif
+					endif
+				endif
+				config BSP_USING_TIM4
+					bool "Enable TIM4"
+					default n
+				if BSP_USING_TIM4
+					if RT_USING_PWM
+						config BSP_USING_PWM4
+							bool "Enable TIM4 PWM"
+							default n
+						if BSP_USING_PWM4
+							config BSP_USING_PWM4_CH1
+								bool "Enable TIM4 PWM Channel 1"
+								default n
+							if BSP_USING_PWM4_CH1
+								config BSP_PWM4_CH1_PIN_FUNC
+									int "the channel 1 pin func(0~7) for PWM4"
+									range 0 7
+									default 4
+								config BSP_PWM4_CH1_PIN
+									string "the channel 1 pin name for PWM4"
+									default "PB19"
+							endif
+							config BSP_USING_PWM4_CH2
+								bool "Enable TIM4 PWM Channel 2"
+								default n
+							if BSP_USING_PWM4_CH2
+								config BSP_PWM4_CH2_PIN_FUNC
+									int "the channel 2 pin func(0~7) for PWM4"
+									range 0 7
+									default 4
+								config BSP_PWM4_CH2_PIN
+									string "the channel 2 pin name for PWM4"
+									default "PB20"
+							endif
+							config BSP_USING_PWM4_CH3
+								bool "Enable TIM4 PWM Channel 3"
+								default n
+							if BSP_USING_PWM4_CH3
+								config BSP_PWM4_CH3_PIN_FUNC
+									int "the channel 3 pin func(0~7) for PWM4"
+									range 0 7
+									default 4
+								config BSP_PWM4_CH3_PIN
+									string "the channel 3 pin name for PWM4"
+									default "PB21"
+							endif
+							config BSP_USING_PWM4_CH4
+								bool "Enable TIM4 PWM Channel 4"
+								default n
+							if BSP_USING_PWM4_CH4
+								config BSP_PWM4_CH4_PIN_FUNC
+									int "the channel 4 pin func(0~7) for PWM4"
+									range 0 7
+									default 4
+								config BSP_PWM4_CH4_PIN
+									string "the channel 4 pin name for PWM4"
+									default "PB22"
+							endif
+						endif
+					endif
+				endif
+				config BSP_USING_TIM5
+					bool "Enable TIM5"
+					default n
+				if BSP_USING_TIM5
+					if RT_USING_PWM
+						config BSP_USING_PWM5
+							bool "Enable TIM5 PWM"
+							default n
+						if BSP_USING_PWM5
+							config BSP_USING_PWM5_CH1
+								bool "Enable TIM5 PWM Channel 1"
+								default n
+							if BSP_USING_PWM5_CH1
+								config BSP_PWM5_CH1_PIN_FUNC
+									int "the channel 1 pin func(0~7) for PWM5"
+									range 0 7
+									default 4
+								config BSP_PWM5_CH1_PIN
+									string "the channel 1 pin name for PWM5"
+									default "PB23"
+							endif
+							config BSP_USING_PWM5_CH2
+								bool "Enable TIM5 PWM Channel 2"
+								default n
+							if BSP_USING_PWM5_CH2
+								config BSP_PWM5_CH2_PIN_FUNC
+									int "the channel 2 pin func(0~7) for PWM5"
+									range 0 7
+									default 4
+								config BSP_PWM5_CH2_PIN
+									string "the channel 2 pin name for PWM5"
+									default "PB24"
+							endif
+							config BSP_USING_PWM5_CH3
+								bool "Enable TIM5 PWM Channel 3"
+								default n
+							if BSP_USING_PWM5_CH3
+								config BSP_PWM5_CH3_PIN_FUNC
+									int "the channel 3 pin func(0~7) for PWM5"
+									range 0 7
+									default 4
+								config BSP_PWM5_CH3_PIN
+									string "the channel 3 pin name for PWM5"
+									default "PB25"
+							endif
+							config BSP_USING_PWM5_CH4
+								bool "Enable TIM5 PWM Channel 4"
+								default n
+							if BSP_USING_PWM5_CH4
+								config BSP_PWM5_CH4_PIN_FUNC
+									int "the channel 4 pin func(0~7) for PWM5"
+									range 0 7
+									default 4
+								config BSP_PWM5_CH4_PIN
+									string "the channel 4 pin name for PWM5"
+									default "PB26"
+							endif
+						endif
+					endif
+				endif
+				config BSP_USING_TIM6
+					bool "Enable TIM6"
+					default n
+				if BSP_USING_TIM6
+					if RT_USING_PWM
+						config BSP_USING_PWM6
+							bool "Enable TIM6 PWM"
+							default n
+						if BSP_USING_PWM6
+							config BSP_USING_PWM6_CH1
+								bool "Enable TIM6 PWM Channel 1"
+								default n
+							if BSP_USING_PWM6_CH1
+								config BSP_PWM6_CH1_PIN_FUNC
+									int "the channel 1 pin func(0~7) for PWM6"
+									range 0 7
+									default 4
+								config BSP_PWM6_CH1_PIN
+									string "the channel 1 pin name for PWM6"
+									default "PB27"
+							endif
+							config BSP_USING_PWM6_CH2
+								bool "Enable TIM6 PWM Channel 2"
+								default n
+							if BSP_USING_PWM6_CH2
+								config BSP_PWM6_CH2_PIN_FUNC
+									int "the channel 2 pin func(0~7) for PWM6"
+									range 0 7
+									default 4
+								config BSP_PWM6_CH2_PIN
+									string "the channel 2 pin name for PWM6"
+									default "PB28"
+							endif
+							config BSP_USING_PWM6_CH3
+								bool "Enable TIM6 PWM Channel 3"
+								default n
+							if BSP_USING_PWM6_CH3
+								config BSP_PWM6_CH3_PIN_FUNC
+									int "the channel 3 pin func(0~7) for PWM6"
+									range 0 7
+									default 4
+								config BSP_PWM6_CH3_PIN
+									string "the channel 3 pin name for PWM6"
+									default "PB29"
+							endif
+							config BSP_USING_PWM6_CH4
+								bool "Enable TIM6 PWM Channel 4"
+								default n
+							if BSP_USING_PWM6_CH4
+								config BSP_PWM6_CH4_PIN_FUNC
+									int "the channel 4 pin func(0~7) for PWM6"
+									range 0 7
+									default 4
+								config BSP_PWM6_CH4_PIN
+									string "the channel 4 pin name for PWM6"
+									default "PB30"
+							endif
+						endif
+					endif
+				endif
+				config BSP_USING_TIM10
+					bool "Enable TIM10"
+					default n
+				if BSP_USING_TIM10
+					if RT_USING_PWM
+						config BSP_USING_PWM10
+							bool "Enable TIM10 PWM"
+							default n
+						if BSP_USING_PWM10
+							config BSP_USING_PWM10_CH1
+								bool "Enable TIM10 PWM Channel 1"
+								default n
+							if BSP_USING_PWM10_CH1
+								config BSP_PWM10_CH1_PIN_FUNC
+									int "the channel 1 pin func(0~7) for PWM10"
+									range 0 7
+									default 5
+								config BSP_PWM10_CH1_PIN
+									string "the channel 1 pin name for PWM10"
+									default "PD20"
+							endif
+							config BSP_USING_PWM10_CH2
+								bool "Enable TIM10 PWM Channel 2"
+								default n
+							if BSP_USING_PWM10_CH2
+								config BSP_PWM10_CH2_PIN_FUNC
+									int "the channel 2 pin func(0~7) for PWM10"
+									range 0 7
+									default 5
+								config BSP_PWM10_CH2_PIN
+									string "the channel 2 pin name for PWM10"
+									default "PD21"
+							endif
+							config BSP_USING_PWM10_CH3
+								bool "Enable TIM10 PWM Channel 3"
+								default n
+							if BSP_USING_PWM10_CH3
+								config BSP_PWM10_CH3_PIN_FUNC
+									int "the channel 3 pin func(0~7) for PWM10"
+									range 0 7
+									default 5
+								config BSP_PWM10_CH3_PIN
+									string "the channel 3 pin name for PWM10"
+									default "PD22"
+							endif
+							config BSP_USING_PWM10_CH4
+								bool "Enable TIM10 PWM Channel 4"
+								default n
+							if BSP_USING_PWM10_CH4
+								config BSP_PWM10_CH4_PIN_FUNC
+									int "the channel 4 pin func(0~7) for PWM10"
+									range 0 7
+									default 5
+								config BSP_PWM10_CH4_PIN
+									string "the channel 4 pin name for PWM10"
+									default "PD23"
+							endif
+						endif
+					endif
+				endif
+			endif
+			
+		menuconfig BSP_USING_ADC
+			bool "Enable ADC"
+			default n
+			select RT_USING_ADC
+			if BSP_USING_ADC
+				config BSP_USING_ADC0
+					bool "Enable ADC0"
+					default n
+				config BSP_USING_ADC1
+					bool "Enable ADC1"
+					default n
+			endif
+			
+		menuconfig BSP_USING_USB
+			bool "Enable USB"
+			default n
+			select RT_USING_USB
+			
+			if BSP_USING_USB
+				config BSP_USING_VBUS_EN_CTRL
+					bool "Enable VBUS en pin ctrl"
+					default n
+				config BSP_USING_USB1_1
+					bool "Enable USB1.1"
+					default n
+					
+				if BSP_USING_USB1_1
+					if BSP_USING_VBUS_EN_CTRL
+						config BSP_USB1_1_VBUS_EN_PIN
+							string "the vbus en pin name for USB1.1"
+							default "PB16"
+					endif
+				endif
+				
+				config BSP_USING_USB2_0
+					bool "Enable USB2.0"
+					default n
+				if BSP_USING_USB2_0
+					if BSP_USING_VBUS_EN_CTRL
+						config BSP_USB2_0_VBUS_EN_PIN
+							string "the vbus en pin name for USB2.0"
+							default "PC30"
+					endif
+				endif
+			endif
+	endmenu
+endmenu

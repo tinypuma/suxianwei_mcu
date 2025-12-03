@@ -1,0 +1,7 @@
+#menu "Mongoose Config"
+    
+config LIBRARIES_USING_MONGOOSE
+    bool "Mongoose - Embedded Web Server / Embedded Network Library"
+    default n
+    
+#endmenu

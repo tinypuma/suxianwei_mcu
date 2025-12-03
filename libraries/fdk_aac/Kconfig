@@ -1,0 +1,16 @@
+#menu "FDK-AAC Config"
+    
+config LIBRARIES_USING_FDK_AAC
+    bool "Enable FDK-AAC(Fraunhofer Development Kit for Advanced Audio Coding) library"
+    default n
+    
+if LIBRARIES_USING_FDK_AAC
+	config FDK_AAC_USING_ENCODER
+	    bool "Enable FDK-AAC Encoder features"
+	    default n
+	config FDK_AAC_USING_DECODER
+	    bool "Enable FDK-AAC Decoder features"
+	    default y
+endif
+	
+#endmenu

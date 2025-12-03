@@ -1,0 +1,58 @@
+from building import *
+
+# init src and inc vars
+cwd = GetCurrentDir()
+inc = [cwd, cwd + '/fuzzer']
+inc += [cwd + '/libArithCoding/include']
+inc += [cwd + '/libFDK/include']
+inc += [cwd + '/libPCMutils/include']
+inc += [cwd + '/libSYS/include']
+
+
+src = Glob('fuzzer/*.cpp')
+src += Glob('libArithCoding/src/*.cpp')
+src += Glob('libFDK/src/*.cpp')
+src += Glob('libPCMutils/src/*.cpp')
+src += Glob('libSYS/src/*.cpp')
+
+#---Encoder-------------------------------------------------
+if GetDepend('FDK_AAC_USING_ENCODER') == True:
+	inc += [cwd + '/libAACenc/include']
+	inc += [cwd + '/libMpegTPEnc/include']
+	inc += [cwd + '/libSACenc/include']
+	inc += [cwd + '/libSBRenc/include']
+	
+if GetDepend('FDK_AAC_USING_ENCODER') == True:
+	src += Glob('libAACenc/src/*.cpp')
+	src += Glob('libMpegTPEnc/src/*.cpp')
+	src += Glob('libSACenc/src/*.cpp')
+	src += Glob('libSBRenc/src/*.cpp')
+	
+
+#---Decoder-------------------------------------------------
+if GetDepend('FDK_AAC_USING_DECODER') == True:
+    inc += [cwd + '/libDRCdec/include']
+    inc += [cwd + '/libAACdec/include']
+    inc += [cwd + '/libMpegTPDec/include']
+    inc += [cwd + '/libSACdec/include']
+    inc += [cwd + '/libSBRdec/include']
+    
+    
+if GetDepend('FDK_AAC_USING_DECODER') == True:
+    src += Glob('libDRCdec/src/*.cpp')
+    src += Glob('libAACdec/src/*.cpp')
+    src += Glob('libMpegTPDec/src/*.cpp')
+    src += Glob('libSACdec/src/*.cpp')
+    src += Glob('libSBRdec/src/*.cpp')
+
+if GetDepend('FDK_AAC_USING_ENCODER') == False:
+	SrcRemove(src, ['fuzzer/aac_enc_fuzzer.cpp'])
+if GetDepend('FDK_AAC_USING_DECODER') == False:
+	SrcRemove(src, ['fuzzer/aac_dec_fuzzer.cpp'])
+
+
+CPPPATH = inc
+
+group = DefineGroup('FDK_AAC', src, depend = ['LIBRARIES_USING_FDK_AAC'], CPPPATH = CPPPATH)
+
+Return('group')

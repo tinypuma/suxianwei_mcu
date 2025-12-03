@@ -1,0 +1,34 @@
+menu "Application Config"
+
+config RT_USING_APP_MAIN
+    bool "Enable Application main function entry"
+    default y
+    
+config CONFIG_DDR_SIZE_VERIFY_ENABLE
+    bool "Enable ddr size verify"
+    default y
+    
+config CONFIG_USER_CPUUSAGE_ENABLE
+    bool "Enable CPU Usage rate algorithm"
+    default n
+    
+config CONFIG_USER_WDT_ENABLE
+    bool "Enable Application watch dog function entry"
+    default n
+    
+config CONFIG_USER_RTC_CALIBRATE_ENABLE
+    bool "Enable Application RTC callibrate by timer(default timer5)"
+    default y
+    
+config CONFIG_USER_SHARE_MEM_ENABLE
+    bool "Enable Application share memory function entry"
+    default y
+    
+config CONFIG_USER_CUSTOMER_APP_ENABLE
+    bool "Enable Application customer app function entry"
+    default y
+
+		    
+source "applications/ahmi_com/Kconfig"
+
+endmenu

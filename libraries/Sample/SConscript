@@ -1,0 +1,20 @@
+from building import *
+
+# init src and inc vars
+cwd     = GetCurrentDir()
+src     = Glob('*.c')
+CPPPATH = [cwd]
+
+
+if GetDepend('RT_USING_SPI') == False:
+	SrcRemove(src, ['sample_spi_dev.c'])
+if GetDepend('RT_USING_I2C') == False:
+	SrcRemove(src, ['sample_i2c_dev.c'])
+if GetDepend('RT_USING_I2C_BITOPS') == False:
+	SrcRemove(src, ['sample_i2c_bit.c'])
+if GetDepend('RT_USING_POSIX_MMAN') == False:
+	SrcRemove(src, ['sample_dfs.c'])
+
+group = DefineGroup('Lib_Sample', src, depend = ['RT_USING_LIB_TEST_SAMPLE'], CPPPATH = CPPPATH)
+
+Return('group')

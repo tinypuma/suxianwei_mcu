@@ -1,0 +1,16 @@
+from building import *
+
+cwd = GetCurrentDir()
+path = [cwd]
+
+src     = Glob('ahmi_com.c')
+src     += Glob('dwin_crc.c')
+src     += Glob('dwin_fifo.c')
+src     += Glob('protocol_uart.c')
+src     += Glob('GeneralComExe.c')
+src     += Glob('GeneralCom_Moduleinfo.c')
+src     += Glob('GeneralCom_Sharememory.c')
+	
+group = DefineGroup('AHMI_COM', src, depend = ['RT_USING_AHMI_COM'], CPPPATH = path)
+
+Return('group')

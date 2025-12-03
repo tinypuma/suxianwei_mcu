@@ -1,0 +1,12 @@
+from building import *
+import os
+
+# init src and inc vars
+cwd     = GetCurrentDir()
+inc     = [cwd]
+src     = Glob('*.c')
+CPPPATH = inc
+
+group = DefineGroup('TagHandler', src, depend = ['CONFIG_USER_SHARE_MEM_ENABLE'], CPPPATH = CPPPATH)
+
+Return('group')

@@ -1,0 +1,12 @@
+from building import *
+import os
+
+# init src and inc vars
+cwd     = GetCurrentDir()
+inc     = [cwd, cwd + '/inno_dphy']
+src     = Glob('inno_dphy/*.c')
+CPPPATH = inc
+
+group = DefineGroup('INNO_DPHY', src, depend = ['RT_USING_HAL_DRIVER'], CPPPATH = CPPPATH)
+
+Return('group')

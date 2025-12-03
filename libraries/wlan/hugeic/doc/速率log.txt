@@ -1,0 +1,4 @@
+DDR pll 24*30/4 = 180MHz
+CPU pll 24*50/1 = 1200Mhz  pres=4  ---> 300MHz
+
+SDIO 24MHz multi block read tcp rx transfer 350kB/s

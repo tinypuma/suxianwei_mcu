@@ -1,0 +1,7 @@
+#menu "Public domain mDNS/DNS-SD library in C Config"
+    
+config LIBRARIES_USING_MDNS
+    bool "Public domain mDNS/DNS-SD library in C"
+    default n
+    
+#endmenu

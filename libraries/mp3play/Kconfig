@@ -1,0 +1,28 @@
+menu "MP3 Play Config"
+
+config LIBRARIES_USING_MP3PLAYER
+    bool "Enable MP3 Play library"
+    select RT_USING_AUDIO
+    select RT_USING_ULOG
+    select LIBRARIES_USING_HELIX_V1_0_0
+    default n
+    
+config LIBRARIES_USING_HELIX_V1_0_0
+    bool "Enable Helix MP3 Decoder library"
+    default n
+    
+    if LIBRARIES_USING_MP3PLAYER
+		config MP3_SOUND_DEVICE_NAME
+		    string "MP3 sound device name"
+			default "sound0"
+		config MP3_INPUT_BUFFER_SIZE
+		    int "MP3 input buffer size"
+			default 2048
+		config MP3_OUTPUT_BUFFER_SIZE
+		    int "MP3 output buffer size"
+			default 4608
+		config MP3_PLAYER_VOLUME_DEFAULT
+		    int "MP3 player volume default"
+			default 30
+    endif
+endmenu

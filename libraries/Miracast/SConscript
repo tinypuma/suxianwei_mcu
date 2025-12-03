@@ -1,0 +1,59 @@
+from building import *
+import os
+
+# init src and inc vars
+cwd = GetCurrentDir()
+inc = [cwd]
+inc += [cwd + '/include']
+
+src = Glob('portting/*.c')
+
+if GetDepend('MIRACAST_USING_SAMPLE_SOFT_TOOL') == True:
+	inc += [cwd + '/sample/software-tool']
+	src += Glob('sample/software-tool/sample_rt_list.c')
+	src += Glob('sample/software-tool/sample_rt_workqueue.c')
+if GetDepend('MIRACAST_USING_SAMPLE_SOFT_TOOL') == True and GetDepend('PKG_USING_CJSON') == True:
+	src += Glob('sample/software-tool/sample_cjson.c')
+if GetDepend('MIRACAST_USING_SAMPLE_SOFT_TOOL') == True and GetDepend('PKG_USING_EZXML') == True:
+	src += Glob('sample/software-tool/sample_cjson.c')
+
+if GetDepend('MIRACAST_USING_SAMPLE_LWIP_MDNS_HTTP') == True:
+	inc += [cwd + '/sample/mdns-webserver']
+	src += Glob('sample/mdns-webserver/*.c')
+
+if GetDepend('MIRACAST_USING_SAMPLE_MONGOOSE_HTTP') == True and GetDepend('LIBRARIES_USING_MONGOOSE') == True:
+	inc += [cwd + '/sample/http-mongoose']
+	src += Glob('sample/http-mongoose/sample_mg_server.c')
+if GetDepend('MIRACAST_USING_SAMPLE_MONGOOSE_HTTP') == True and GetDepend('PKG_USING_MONGOOSE') == True:
+	src += Glob('sample/http-mongoose/sample_mg_cc4.c')
+	src += Glob('sample/http-mongoose/sample_mg_chat.c')
+
+if GetDepend('MIRACAST_USING_SAMPLE_AUDIO_PLAY') == True:
+	inc += [cwd + '/sample/audio-play']
+	src += Glob('sample/audio-play/sample_play_pcm.c')
+	
+if GetDepend('MIRACAST_USING_SAMPLE_AUDIO_PLAY') == True and GetDepend('FDK_AAC_USING_ENCODER') == True:
+	src += Glob('sample/audio-play/sample_aac_encoder.c')
+if GetDepend('MIRACAST_USING_SAMPLE_AUDIO_PLAY') == True and GetDepend('FDK_AAC_USING_DECODER') == True:
+	src += Glob('sample/audio-play/sample_play_aac.c')
+if GetDepend('MIRACAST_USING_SAMPLE_AUDIO_PLAY') == True and GetDepend('PKG_USING_WAVPLAYER') == True:
+	src += Glob('sample/audio-play/sample_play_wav.c')
+
+if GetDepend('MIRACAST_USING_SAMPLE_H264_PLAY') == True:
+	inc += [cwd + '/sample/h264-play']
+	src += Glob('sample/h264-play/sample_h264dec.c')
+	
+if GetDepend('MIRACAST_USING_SAMPLE_WEB_CLIENT') == True and GetDepend('PKG_USING_WEBCLIENT') == True:
+	inc += [cwd + '/sample/webclient']
+	src += Glob('sample/webclient/*.c')
+
+if GetDepend('MIRACAST_USING_SAMPLE_MULICAST') == True:
+	inc += [cwd + '/sample/mulicast']
+	src += Glob('sample/mulicast/*.c')
+
+
+CPPPATH = inc
+
+group = DefineGroup('LIBRARIES_MIRACAST', src, depend = ['LIBRARIES_USING_MIRACAST'], CPPPATH = CPPPATH)
+
+Return('group')

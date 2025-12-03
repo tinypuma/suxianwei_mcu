@@ -1,0 +1,15 @@
+from building import *
+import os
+
+# init src and inc vars
+cwd = GetCurrentDir()
+inc = [cwd]
+
+src = Glob('*.c')
+
+
+CPPPATH = inc
+
+group = DefineGroup('LIBRARIES_MDNS', src, depend = ['LIBRARIES_USING_MDNS'], CPPPATH = CPPPATH)
+
+Return('group')

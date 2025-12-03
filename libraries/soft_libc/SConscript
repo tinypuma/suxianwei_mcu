@@ -1,0 +1,10 @@
+from building import *
+
+# init src and inc vars
+cwd     = GetCurrentDir()
+src     = Glob('*.c')
+CPPPATH = [cwd]
+
+group = DefineGroup('Soft_Libc', src, depend = ['SOC_GC9005'], CPPPATH = CPPPATH)
+
+Return('group')

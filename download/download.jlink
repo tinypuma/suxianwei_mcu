@@ -1,0 +1,12 @@
+si cJTAG
+jtagconf -1 -1
+exec device=GC9005_100PIN
+exec device=GC9005_100PIN
+speed 4000
+r
+h
+loadbin "..\Debug\cpu0.bin" 0xA0100000
+setpc 0x00088000
+r
+g
+q

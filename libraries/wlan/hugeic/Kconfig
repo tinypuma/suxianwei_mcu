@@ -1,0 +1,89 @@
+#menu "Hugeic Driver Config"
+    
+config LIB_USING_WIFI_HUGEIC
+    bool "Enable Hugeic WiFi Driver"
+    default n
+    
+	if LIB_USING_WIFI_HUGEIC
+		choice
+	        prompt "Module Classes"
+	        default HGICS_MODULE_TXW901
+	        
+			config HGICS_MODULE_TXW901
+		     	bool "TXW-901"
+		endchoice
+		if HGICS_MODULE_TXW901
+	    	choice
+		        prompt "HUGEIC WiFi Driver Interface"
+		        default LIB_USING_WIFI_HUGEIC_SDIO
+		        
+				config LIB_USING_WIFI_HUGEIC_SDIO
+			    	bool "HUGEIC WiFi Driver for SDIO"
+				config LIB_USING_WIFI_HUGEIC_USB
+			      	bool "HUGEIC WiFi Driver for USB"
+	    	endchoice
+    		choice
+		        prompt "HUGEIC SDIO Device product ID"
+		        default HGICS_SDIO_DEVICE_ID_8000
+		        
+				config HGICS_SDIO_DEVICE_ID_4002
+			     	bool "Device product 4002"
+				config HGICS_SDIO_DEVICE_ID_4104
+			    	bool "Device product 4104"
+				config HGICS_SDIO_DEVICE_ID_8400
+			     	bool "Device product 8400"
+				config HGICS_SDIO_DEVICE_ID_8410
+			      	bool "Device product 8410"
+				config HGICS_SDIO_DEVICE_ID_8000
+			    	bool "Device product 8000"
+    		endchoice
+	    	choice
+		        prompt "HUGEIC WiFi Work Mode"
+		        default LIB_USING_WIFI_HUGEIC_WORK_APSTA
+		        
+				config LIB_USING_WIFI_HUGEIC_WORK_APSTA
+			    	bool "AP And STA"
+				config LIB_USING_WIFI_HUGEIC_WORK_TXRX_FLOWTEST
+			    	bool "TX and RX Flow Test"
+				config LIB_USING_WIFI_HUGEIC_WORK_TX_FLOWTEST
+			    	bool "TX Flow Test"
+				config LIB_USING_WIFI_HUGEIC_WORK_P2P
+			    	bool "P2P"
+	    	endchoice
+	    endif
+	    		
+		config HUGEIC_BLENC_STA_EN
+	    	bool "enable BLE config network connect features"
+	    	default n
+	    		
+		config HUGEIC_BLENC_SAMPLE_EN
+	    	bool "enable test sample features"
+	    	default n
+	endif
+	
+	#endmenu
+	#config __RTOS__
+	#	bool
+	#	default y
+	#config CONFIG_HGIC_2G
+	#	bool
+	#	default y
+	#config SDIO_DRIVER_EXT
+	#	bool
+	#	default y
+	#config CONFIG_SDIO_REINIT
+	#	bool
+	#	default y
+	#config SXW_RTT
+	#	bool
+	#	default y
+	#if LIB_USING_WIFI_HUGEIC_SDIO
+	#	config CONFIG_HGIC_SDIO
+	#		bool
+	#		default y
+	#endif
+	#if LIB_USING_WIFI_HUGEIC_USB
+	#	config CONFIG_HGIC_USB
+	#		bool
+	#		default y
+	#endif

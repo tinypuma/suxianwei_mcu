@@ -1,0 +1,36 @@
+#menu "Miracast Config"
+    
+config LIBRARIES_USING_MIRACAST
+    bool "Enable Miracast library"
+    default n
+    
+if LIBRARIES_USING_MIRACAST
+	config MIRACAST_USING_TEST_SAMPLE
+	    bool "Enable Miracast test sample"
+	    default n
+	if MIRACAST_USING_TEST_SAMPLE
+		config MIRACAST_USING_SAMPLE_AUDIO_PLAY
+		    bool "Enable Miracast test sample for audio play"
+		    default n
+		config MIRACAST_USING_SAMPLE_H264_PLAY
+		    bool "Enable Miracast test sample for h264 play"
+		    default n
+		config MIRACAST_USING_SAMPLE_SOFT_TOOL
+		    bool "Enable Miracast test sample for software tool"
+		    default n
+		config MIRACAST_USING_SAMPLE_MONGOOSE_HTTP
+		    bool "Enable Miracast test sample for mongoose http"
+		    default n
+		config MIRACAST_USING_SAMPLE_LWIP_MDNS_HTTP
+		    bool "Enable Miracast test sample for lwip mdns http"
+		    default n
+		config MIRACAST_USING_SAMPLE_WEB_CLIENT
+		    bool "Enable Miracast test sample for web client"
+		    default n
+		config MIRACAST_USING_SAMPLE_MULICAST
+		    bool "Enable Miracast test sample for mulicast"
+		    default n
+    endif
+endif
+	
+#endmenu

@@ -1,0 +1,23 @@
+menu "Libraries Config"
+
+config RT_USING_HAL_DRIVER
+    bool "Enable BSP HAL Driver"
+    default y
+    
+config RT_USING_CSI_DRIVER
+    bool "Enable BSP CSI Driver"
+    default n
+    
+config RT_USING_LIB_TEST_SAMPLE
+    bool "Enable libraries test sample function entry"
+    default n
+    
+source "libraries/wlan/hugeic/Kconfig"
+source "libraries/fdk_aac/Kconfig"
+source "libraries/Miracast/Kconfig"
+source "libraries/Mongoose/Kconfig"
+source "libraries/mdns/Kconfig"
+source "libraries/CherryUSB-latest/Kconfig"
+source "libraries/mp3play/Kconfig"
+
+endmenu

@@ -1,0 +1,48 @@
+from building import *
+
+# init src and inc vars
+cwd     = GetCurrentDir()
+inc     = [cwd, cwd + '/include', cwd + '/include/config']
+src     = Glob('*.c')
+CPPPATH = inc
+
+if GetDepend('RT_USING_ADC') == False:
+	SrcRemove(src, ['drv_adc.c'])
+if GetDepend('RT_USING_AUDIO') == False:
+	SrcRemove(src, ['drv_audio.c'])
+if GetDepend('RT_USING_CAN') == False:
+	SrcRemove(src, ['drv_can.c'])
+if GetDepend('RT_CAN_USING_CANFD') == False:
+	SrcRemove(src, ['drv_canfd.c'])
+if GetDepend('RT_USING_MIPI_DPHY') == False:
+	SrcRemove(src, ['drv_dsi.c'])
+if GetDepend('RT_USING_HWTIMER') == False:
+	SrcRemove(src, ['drv_hwtimer.c'])
+if GetDepend('RT_USING_I2C') == False:
+	SrcRemove(src, ['drv_i2c.c'])
+if GetDepend('RT_USING_PIN') == False:
+	SrcRemove(src, ['drv_pin.c'])
+if GetDepend('RT_USING_PWM') == False:
+	SrcRemove(src, ['drv_pwm.c'])
+if GetDepend('RT_USING_RTC') == False:
+	SrcRemove(src, ['drv_rtc.c'])
+if GetDepend('RT_USING_SDIO') == False:
+	SrcRemove(src, ['drv_sdio.c'])
+if GetDepend('RT_USING_SPI') == False:
+	SrcRemove(src, ['drv_spi.c'])
+if GetDepend('RT_USING_SERIAL') == False:
+	SrcRemove(src, ['drv_uart.c'])
+if GetDepend('RT_USING_USB_HOST') == False:
+	SrcRemove(src, ['drv_usbh.c'])
+if GetDepend('RT_USING_VIDEOCAP') == False:
+	SrcRemove(src, ['drv_videocap.c'])
+if GetDepend('RT_USING_WDT') == False:
+	SrcRemove(src, ['drv_watchdog.c'])
+if GetDepend('RT_USING_WIFI') == False:
+	SrcRemove(src, ['drv_wlan.c'])
+	
+	
+group = DefineGroup('RT_MODULE_DRIVER', src, depend = [''], CPPPATH = CPPPATH)
+
+Return('group')
+

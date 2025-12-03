@@ -1,0 +1,11 @@
+from building import *
+
+# init src and inc vars
+cwd     = GetCurrentDir()
+inc     = [cwd, cwd + '/include']
+src     = Glob('*.c')
+CPPPATH = inc
+
+group = DefineGroup('CSI_LIB', src, depend = ['RT_USING_CSI_DRIVER'], CPPPATH = CPPPATH)
+
+Return('group')

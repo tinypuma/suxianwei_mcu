@@ -1,0 +1,16 @@
+from building import *
+import os
+
+# init src and inc vars
+cwd     = GetCurrentDir()
+inc     = [cwd]
+inc     += [cwd + '/Timer']
+
+src     = Glob('*.c')
+src     += Glob('Timer/*.c')
+
+CPPPATH = inc
+
+group = DefineGroup('RTCCalibrate', src, depend = ['CONFIG_USER_RTC_CALIBRATE_ENABLE'], CPPPATH = CPPPATH)
+
+Return('group')

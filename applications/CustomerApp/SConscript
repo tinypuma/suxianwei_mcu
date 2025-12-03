@@ -1,0 +1,15 @@
+from building import *
+import os
+
+# init src and inc vars
+cwd     = GetCurrentDir()
+inc     = [cwd]
+
+src     = Glob('*.c')
+src     += Glob('*.cpp')
+
+CPPPATH = inc
+
+group = DefineGroup('CustomerApp', src, depend = ['CONFIG_USER_CUSTOMER_APP_ENABLE'], CPPPATH = CPPPATH)
+
+Return('group')

@@ -1,0 +1,60 @@
+menu "Custom Config"
+
+config RT_USING_AHMI_COM
+    bool "Enable AHMI Communicate"
+    default n
+    
+if RT_USING_AHMI_COM
+		config RT_USING_AHMI_COM_GC95XX
+				bool "Enable GC9005 AHMI Communicate"
+				default n
+endif
+
+if !RT_USING_AHMI_COM
+	config DUAL_CORE_COMM_FLOW_CTRL
+			bool "Dual core communicate data flow control"
+			default y
+endif
+
+if RT_USING_AHMI_COM_GC95XX
+
+		config AHMI_COM_UART_DEVICE
+				string "ahmi communicate uart device name"
+				default "uart0"
+				
+		config AHMI_COM_UART_BAUDRATE
+				int "ahmi communicate uart baudrate"
+				default 115200
+								
+		config AHMI_COM_BUF_SIZE
+				int "the buffer size for uart receive"
+				default 1024
+						
+		choice
+				prompt "version region config of protocol frame select"
+				default AHMI_COM_FRAME_VER_REGION_DIS
+						
+				config AHMI_COM_FRAME_VER_REGION_DIS
+						bool "disable"
+						
+				config AHMI_COM_FRAME_VER_REGION_EN
+						bool "enable"
+		endchoice
+
+		choice
+				prompt "verify region config of protocol frame select"
+				default AHMI_COM_FRAME_VERIFY_REGION_CRC
+						
+				config AHMI_COM_FRAME_VERIFY_REGION_DIS
+						bool "disable"
+						
+				config AHMI_COM_FRAME_VERIFY_REGION_CRC
+						bool "crc"
+						
+				config AHMI_COM_FRAME_VERIFY_REGION_CHECKSUM
+						bool "checksum"
+
+		endchoice
+endif
+
+endmenu

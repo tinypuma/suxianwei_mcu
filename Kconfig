@@ -1,0 +1,35 @@
+mainmenu "RT-Thread Configuration"
+
+config BSP_DIR
+    string
+    option env="BSP_ROOT"
+    default "."
+
+config RTT_DIR
+    string
+    option env="RTT_ROOT"
+    default "rt-thread"
+
+config PKGS_DIR
+    string
+    option env="PKGS_ROOT"
+    default "packages"
+ 
+config SOC_GC9005
+    bool
+    select ARCH_RISCV32
+    select RT_USING_COMPONENTS_INIT
+    select RT_USING_USER_MAIN
+    default y
+    
+config PLATFORM_DIR
+    string
+    option env="PLATFORM_DIR"
+    default "D:/suxianwei/V1.10.19_2024.11.23_GC9005/cpu0app/GC9005LIB/platform"
+
+source "$RTT_DIR/Kconfig"
+source "$PKGS_DIR/Kconfig"
+source "board/Kconfig"
+source "libraries/Kconfig"
+source "applications/Kconfig"
+

@@ -1,0 +1,54 @@
+# RT-Thread building script for component
+
+from building import *
+import os
+import shutil
+
+cwd = GetCurrentDir()
+src = Glob('*.c')
+CPPPATH = [cwd]
+
+dst_08M_file = cwd + '\GC9005\gcc_ddr_08MB.lds'
+#print(dst_08M_file)
+
+dst_16M_file = cwd + '\GC9005\gcc_ddr_16MB.lds'
+#print(dst_16M_file)
+
+dst_32M_file = cwd + '\GC9005\gcc_ddr_32MB.lds'
+#print(dst_32M_file)
+
+dst_64M_file = cwd + '\GC9005\gcc_ddr_64MB.lds'
+#print(dst_64M_file)
+
+dst_debug_file = cwd + '\GC9005\gcc_ddr_debug.lds'
+#print(dst_debug_file)
+
+dst_file     = cwd + '\GC9005\gcc_gc9005_flashxip.lds'
+#print(dst_file)
+
+if os.path.exists(dst_file) == True:
+	print("linkfile: {name}".format(name=dst_file))
+	os.remove(dst_file)
+else:
+	print("{name} not exist".format(name=dst_file))
+
+src_file = ""
+if GetDepend('SOC_GC9005_DDR_08MB') == True:
+	src_file = dst_08M_file
+elif GetDepend('SOC_GC9005_DDR_16MB') == True:
+	src_file = dst_16M_file
+elif GetDepend('SOC_GC9005_DDR_32MB') == True:
+	src_file = dst_32M_file
+elif GetDepend('SOC_GC9005_DDR_64MB') == True:
+	src_file = dst_64M_file
+else:
+	src_file = dst_debug_file
+
+
+print("dst: {name}".format(name=src_file))
+shutil.copy(src_file, dst_file)
+
+
+group = DefineGroup('Link', src, depend = [''], CPPPATH = CPPPATH)
+
+Return('group')

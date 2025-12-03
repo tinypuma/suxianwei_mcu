@@ -1,0 +1,49 @@
+#menu "CherryUSB Config"
+    
+config LIBRARIES_USING_CHERRY_USB
+    bool "Enable CherryUSB library"
+    default n
+    
+if LIBRARIES_USING_CHERRY_USB
+	choice
+        prompt "USB Interface Select"
+        default LIBRARY_USING_USB_2_0
+        
+		config LIBRARY_USING_USB_1_1
+	    	bool "USB 1.1"
+		config LIBRARY_USING_USB_2_0
+	      	bool "USB 2.0"
+	endchoice
+ 	config LIB_CHERRYUSB_HOST
+	    bool "use cherryUSB host"
+	    default y
+	if LIB_CHERRYUSB_HOST
+		config LIB_CHERRYUSB_HOST_MUSB
+	    bool
+	    default y
+		config LIB_CHERRYUSB_HOST_MUSB_ES32F3
+	    bool
+	    default y
+		config LIB_USING_CHERRYUSB_LATEST_VERSION
+	    bool
+	    default y
+	    
+		config LIB_CHERRYUSB_HOST_MSC
+	    bool "USB Host with MSC (Mass Storage Device Class)"
+	    default y
+	    
+		config LIB_CHERRYUSB_HOST_CDC
+	    bool "USB Host with CDC (Communication Device Class)"
+	    default n
+	    
+		config LIB_CHERRYUSB_HOST_RNDIS
+	    bool "USB Host with RNDIS (Remote Network Driver Interface Specification)"
+	    default n
+	    
+		config LIB_CHERRYUSB_HOST_TXW
+	    bool "USB Host with TXW (TXW901 WiFi)"
+	    default n
+	endif
+endif
+	
+#endmenu

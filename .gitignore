@@ -1,0 +1,4 @@
+*.pyc
+*.dblite
+build
+Debug

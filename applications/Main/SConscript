@@ -1,0 +1,18 @@
+from building import *
+import os
+
+# init src and inc vars
+cwd     = GetCurrentDir()
+inc     = [cwd]
+
+src     = Glob('*.c')
+src     += Glob('*.cpp')
+
+CPPPATH = inc
+
+if GetDepend('RT_USING_APP_MAIN') == False:
+    SrcRemove(src, ['main.c'])
+
+group = DefineGroup('MAIN', src, depend = [], CPPPATH = CPPPATH)
+
+Return('group')
